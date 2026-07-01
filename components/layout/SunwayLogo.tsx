@@ -6,6 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { brandColors } from "@/theme/theme";
 
+const LOGO_WIDTH = 266;
+const LOGO_HEIGHT = 122;
+
 type SunwayLogoProps = {
   /** "full" shows the complete stacked logo; "compact" shows only the red SUNWAY wordmark. */
   variant?: "full" | "compact";
@@ -44,27 +47,32 @@ export default function SunwayLogo({ variant = "full" }: SunwayLogoProps) {
       aria-label="Sunway Medical Centre – Sunway City Kuala Lumpur"
       sx={{
         textDecoration: "none",
-        display: "inline-flex",
+        display: "block",
         flexShrink: 0,
         lineHeight: 0,
+        position: "relative",
+        height: { xs: 58, sm: 72, md: 90, lg: 102, xl: 110 },
+        width: {
+          xs: (58 * LOGO_WIDTH) / LOGO_HEIGHT,
+          sm: (72 * LOGO_WIDTH) / LOGO_HEIGHT,
+          md: (90 * LOGO_WIDTH) / LOGO_HEIGHT,
+          lg: (102 * LOGO_WIDTH) / LOGO_HEIGHT,
+          xl: (110 * LOGO_WIDTH) / LOGO_HEIGHT,
+        },
       }}
     >
       <Image
         src="/images/sunway-logo.png"
         alt="Sunway Medical Centre – Sunway City Kuala Lumpur"
-        width={200}
-        height={56}
+        fill
         priority
         quality={100}
         unoptimized
+        sizes="(max-width: 600px) 127px, (max-width: 1200px) 196px, 238px"
         style={{
-          width: "auto",
-          height: "auto",
-          maxHeight: 56,
-          maxWidth: "100%",
           objectFit: "contain",
+          objectPosition: "left center",
         }}
-        sizes="(max-width: 600px) 160px, 200px"
       />
     </Box>
   );
